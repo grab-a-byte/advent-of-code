@@ -14,11 +14,11 @@ fn main() {
     // println!("{}", answer1);
     // println!("{}", answer1_2);
 
-    // let input2 = fs::read_to_string("./inputs/day_02.txt").unwrap();
+    let input2 = fs::read_to_string("./inputs/day_02.txt").unwrap();
     // let answer1 = day_02::day_two_part_one(input2.as_str());
-    // // let answer1_2 = day_01::day_two_part_two(input1.clone());
+    let answer1_2 = day_02::day_two_part_two(input2.as_str());
     // println!("{}", answer1);
-    // println!("{}", answer1_2);
+    println!("{}", answer1_2);
     //
     // let input3 = fs::read_to_string("./inputs/day_03.txt").unwrap();
     // let answer3 = day_03::day_three_part_one(input3.as_str());
