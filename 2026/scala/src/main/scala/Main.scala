@@ -29,9 +29,9 @@ import scala.util.Using
   val source5 = scala.io.Source.fromFile("resources/day_05.txt")
   val input5 = source5.getLines() mkString "\n"
   val result9 = DayFive.partOne(input5)
-  // val result10 = DayFive.partTwo(input5)
+  val result10 = DayFive.partTwo(input5)
   println(s"Day Five Part One: $result9")
-  // println(s"Day Five Part Two: $result10")
+  println(s"Day Five Part Two: $result10")
   source5.close()
 }
 

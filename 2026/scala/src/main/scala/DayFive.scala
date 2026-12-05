@@ -1,3 +1,4 @@
+import java.util.Queue
 object DayFive {
   def partOne(input: String): Int = {
     val instructions = input
@@ -23,7 +24,20 @@ object DayFive {
       .filter(s => !s.isEmpty())
       .map(parseInstruction)
 
-    42
+        var seen : List[Int] = List()
+        var queue = scala.collection.immutable.Queue[(Int, Instruction)]()
+        queue = queue.appendedAll(instructions.map(i => (0, i)))
+        while (!queue.isEmpty) {
+            val (item, q) = queue.dequeue
+            queue = q
+            val newStart = processInstruction(item._1, item._2)
+            if (!seen.contains(newStart) && newStart.toString().length() <= 4){
+                seen = seen.appended(newStart)
+                queue = queue.appendedAll(instructions.map(i => (newStart, i)))
+            }
+        }
+
+        seen.sum
   }
 
   private def parseInstruction(part: String): Instruction = {
