@@ -41,33 +41,25 @@ object DayFive {
     seen.sum
   }
 
-//   def partTwoFunctional(input: String): Int = {
-//     val instructions = input
-//       .split(" ")
-//       .filter(s => !s.isEmpty())
-//       .map(parseInstruction)
+  def partTwoFunctional(input: String): Int = {
+    val instructions = input.split(" ").filter(_.nonEmpty).map(parseInstruction)
 
-//     @tailrec
-//     def process(seen: Seq[Int], queue: Seq[(Int, Instruction)]): Seq[Int] = {
-//       if (queue.isEmpty) then return seen
-//       val item = queue.head
-//       val result = processInstruction(item._1, item._2)
-//       if (!seen.contains(result) && result.toString().length() <= 4) {
-//         return process(
-//           seen.appended(result),
-//           queue.tail ++ instructions.map(i => (result, i))
-//         )
-//       } else if (!queue.isEmpty && result.toString().length() <= 4){
-//         return process(
-//             seen,
-//             queue.tail
-//         )
-//       }
-//       return result +: seen
-//     }
+    @tailrec
+    def process(seen: Seq[Int], queue: Seq[(Int, Instruction)]): Seq[Int] = {
+      if (queue.isEmpty) {
+        seen
+      }
+      else{
+        val result = processInstruction(queue.head._1, queue.head._2)
+        if (!seen.contains(result) && result.toString().length() <= 4) {
+          process(seen.appended(result), queue.tail ++ instructions.map(i => (result, i)))
+        }
+        else process(seen, queue.tail)
+      }
+    }
 
-//     process(Seq(), instructions.map(i => (0, i))).sum
-//   }
+    process(Seq.empty, instructions.map(i => (0, i))).sum
+  }
 
   private def parseInstruction(part: String): Instruction = {
     val trimmed = part.substring(1, part.length() - 1)

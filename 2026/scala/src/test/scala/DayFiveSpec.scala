@@ -13,9 +13,9 @@ class DayFiveSpec extends AnyFlatSpec with should.Matchers {
         DayFive.partTwo(testInput) should be (35332647)
     }
 
-    // "Day five part two functional" should "return 35332647 given test input" in {
-    //     DayFive.partTwoFunctional(testInput) should be (35332647)
-    // }
+    "Day five part two functional" should "return 35332647 given test input" in {
+        DayFive.partTwoFunctional(testInput) should be (35332647)
+    }
 
     "Process Instructions" should "Return value for input" in {
         val instructions = Seq(Append(9), Divide(2), Multiply(9))
