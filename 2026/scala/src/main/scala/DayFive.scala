@@ -1,4 +1,5 @@
 import java.util.Queue
+import scala.annotation.tailrec
 object DayFive {
   def partOne(input: String): Int = {
     val instructions = input
@@ -24,21 +25,49 @@ object DayFive {
       .filter(s => !s.isEmpty())
       .map(parseInstruction)
 
-        var seen : List[Int] = List()
-        var queue = scala.collection.immutable.Queue[(Int, Instruction)]()
-        queue = queue.appendedAll(instructions.map(i => (0, i)))
-        while (!queue.isEmpty) {
-            val (item, q) = queue.dequeue
-            queue = q
-            val newStart = processInstruction(item._1, item._2)
-            if (!seen.contains(newStart) && newStart.toString().length() <= 4){
-                seen = seen.appended(newStart)
-                queue = queue.appendedAll(instructions.map(i => (newStart, i)))
-            }
-        }
+    var seen: List[Int] = List()
+    var queue = scala.collection.immutable.Queue[(Int, Instruction)]()
+    queue = queue.appendedAll(instructions.map(i => (0, i)))
+    while (!queue.isEmpty) {
+      val (item, q) = queue.dequeue
+      queue = q
+      val newStart = processInstruction(item._1, item._2)
+      if (!seen.contains(newStart) && newStart.toString().length() <= 4) {
+        seen = seen.appended(newStart)
+        queue = queue.appendedAll(instructions.map(i => (newStart, i)))
+      }
+    }
 
-        seen.sum
+    seen.sum
   }
+
+//   def partTwoFunctional(input: String): Int = {
+//     val instructions = input
+//       .split(" ")
+//       .filter(s => !s.isEmpty())
+//       .map(parseInstruction)
+
+//     @tailrec
+//     def process(seen: Seq[Int], queue: Seq[(Int, Instruction)]): Seq[Int] = {
+//       if (queue.isEmpty) then return seen
+//       val item = queue.head
+//       val result = processInstruction(item._1, item._2)
+//       if (!seen.contains(result) && result.toString().length() <= 4) {
+//         return process(
+//           seen.appended(result),
+//           queue.tail ++ instructions.map(i => (result, i))
+//         )
+//       } else if (!queue.isEmpty && result.toString().length() <= 4){
+//         return process(
+//             seen,
+//             queue.tail
+//         )
+//       }
+//       return result +: seen
+//     }
+
+//     process(Seq(), instructions.map(i => (0, i))).sum
+//   }
 
   private def parseInstruction(part: String): Instruction = {
     val trimmed = part.substring(1, part.length() - 1)
