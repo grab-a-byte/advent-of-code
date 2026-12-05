@@ -1,0 +1,72 @@
+object DayFive {
+  def partOne(input: String): Int = {
+    val instructions = input
+      .split(" ")
+      .filter(s => !s.isEmpty())
+      .map(parseInstruction)
+
+    val list = instructions.flatMap { n =>
+      val sizeOne = List(n)
+      val sizeTwo = instructions.map(m => List(n, m))
+      val sizeThree = instructions.flatMap { m =>
+        instructions.map(p => List(n, m, p))
+      }
+      (sizeOne +: (sizeTwo ++ sizeThree))
+    }.toList
+
+    return list.map(processInstructions).distinct.sum
+  }
+
+  def partTwo(input: String): Int = {
+    val instructions = input
+      .split(" ")
+      .filter(s => !s.isEmpty())
+      .map(parseInstruction)
+
+    42
+  }
+
+  private def parseInstruction(part: String): Instruction = {
+    val trimmed = part.substring(1, part.length() - 1)
+    if (trimmed.contains("->")) then
+      val parts = trimmed.split("->")
+      Replace(parts(0), parts(1))
+    else if (trimmed.contains("*"))
+      Multiply(trimmed.substring(1).toInt)
+    else if (trimmed.contains("/"))
+      Divide(trimmed.substring(1).toInt)
+    else if (trimmed == "oct")
+      Octal()
+    else if (trimmed == "bksp")
+      Backspace()
+    else
+      Append(trimmed.toInt)
+  }
+
+  def processInstructions(instructions: Seq[Instruction]): Int = {
+    instructions.foldLeft(0)(processInstruction)
+  }
+
+  private def processInstruction(start: Int, ins: Instruction): Int = {
+    ins match
+      case Append(value)     => (start.toString() + value.toString()).toInt
+      case Multiply(value)   => start * value
+      case Divide(value)     => start / value
+      case Replace(from, to) =>
+        start.toString().replaceAllLiterally(from, to).toInt
+      case Octal()     => start.toOctalString.toInt
+      case Backspace() =>
+        val str = start.toString()
+        str.length() match
+          case 1 => 0
+          case _ => str.substring(0, str.length() - 1).toInt
+  }
+}
+
+sealed trait Instruction
+case class Append(number: Int) extends Instruction
+case class Multiply(number: Int) extends Instruction
+case class Divide(number: Int) extends Instruction
+case class Replace(from: String, to: String) extends Instruction
+case class Octal() extends Instruction
+case class Backspace() extends Instruction
