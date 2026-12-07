@@ -34,12 +34,20 @@ import scala.util.Using
   // println(s"Day Five Part Two: $result10")
   // source5.close()
 
-  val source6 = scala.io.Source.fromFile("resources/day_06.txt")
-  val input6 = source6.getLines() mkString "\n"
-  val result11 = DaySix.partOne(input6)
-  // val result12 = DaySix.partTwo(input6)
-  println(s"Day Six Part One: $result11")
-  // println(s"Day Six Part Two: $result12")
-  source6.close()
+  // val source6 = scala.io.Source.fromFile("resources/day_06.txt")
+  // val input6 = source6.getLines() mkString "\n"
+  // val result11 = DaySix.partOne(input6)
+  // // val result12 = DaySix.partTwo(input6)
+  // println(s"Day Six Part One: $result11")
+  // // println(s"Day Six Part Two: $result12")
+  // source6.close()
+
+  val source7 = scala.io.Source.fromFile("resources/day_07.txt")
+  val input7 = source7.getLines() mkString "\n"
+  val result13 = DaySeven.partOne(input7)
+  val result14 = DaySeven.partTwo(input7)
+  println(s"Day Seven Part One: $result13")
+  println(s"Day Seven Part Two: $result14")
+  source7.close()
 }
 
